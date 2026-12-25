@@ -4,7 +4,10 @@
 /// Int64 arithmetic keeps long sessions exact; the six-pose fairy walk
 /// cycle spans the 4/4 bar of eight eighths, so one pose lasts 4/3 eighths
 /// (the scene maps eighths onto poses; this function stays pure eighths).
-pub fn musical_eighths(position_us : Int64, dotted_quarter_bpm : Int) -> Int {
+pub fn musical_eighths(
+  position_us : Int64,
+  dotted_quarter_bpm : Int32,
+) -> Int32 {
   if dotted_quarter_bpm <= 0 {
     abort("dotted-quarter BPM must be positive")
   }
@@ -39,8 +42,8 @@ pub fn loop_position_us(position_us : Int64, duration_us : Int64) -> Int64 {
 /// time into whole eighth notes at the application tempo, so the fairy keeps
 /// stepping at tempo. The moment a real playback position appears, the app
 /// reads that instead; this clock never runs while it does.
-pub struct BeatClock {
-  priv mut elapsed_us : Int64
+struct BeatClock {
+  mut elapsed_us : Int64
 }
 
 ///|
@@ -61,6 +64,9 @@ pub fn BeatClock::tick(self : BeatClock, delta_us : Int64) -> Unit {
 ///|
 /// Whole eighth-note index since the clock started, at
 /// `dotted_quarter_bpm`.
-pub fn BeatClock::eighths(self : BeatClock, dotted_quarter_bpm : Int) -> Int {
+pub fn BeatClock::eighths(
+  self : BeatClock,
+  dotted_quarter_bpm : Int32,
+) -> Int32 {
   musical_eighths(self.elapsed_us, dotted_quarter_bpm)
 }

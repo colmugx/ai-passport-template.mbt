@@ -13,15 +13,15 @@
 /// The dependency direction is the Project Contract: this package depends
 /// only on the ai-passport SDK and `forest_walk` —
 /// never on DOM, WebAudio, JS FFI, ESP-IDF, BSP or C FFI.
-pub struct App {
-  priv canvas : @graphics.Canvas
-  priv mut state : @forest_walk.State
-  priv stepper : Stepper
-  priv beat : BeatClock
-  priv controls : Controls
-  priv input : @input.InputState
-  priv mut music : @audio.Playback?
-  priv mut last_now_us : Int64?
+struct App {
+  canvas : @graphics.Canvas
+  mut state : @forest_walk.State
+  stepper : Stepper
+  beat : BeatClock
+  controls : Controls
+  input : @input.InputState
+  mut music : @audio.Playback?
+  mut last_now_us : Int64?
 }
 
 ///|
@@ -110,7 +110,7 @@ pub fn App::advance(
   self : App,
   now_us : Int64,
   playback_position_us? : Int64,
-  presentation_lead_us? : Int64 = 0L,
+  presentation_lead_us~ : Int64 = 0L,
 ) -> Unit {
   let delta_us = match self.last_now_us {
     Some(previous) => {
@@ -168,7 +168,7 @@ fn App::musical_position(
   delta_us~ : Int64,
   playback_position_us : Int64?,
   presentation_lead_us~ : Int64,
-) -> Int {
+) -> Int32 {
   let duration = @forest_walk.AUDIO_DURATION_US
   match playback_position_us {
     Some(position) if position >= 0L && duration > 0L =>
@@ -187,7 +187,7 @@ fn App::musical_position(
 /// Draws the current scene into the logical canvas. `battery_percent` is
 /// semantic host data (`None` renders `--%`); drawing never advances the
 /// simulation or audio transport.
-pub fn App::draw(self : App, battery_percent~ : Int?) -> Unit {
+pub fn App::draw(self : App, battery_percent~ : Int32?) -> Unit {
   self.state.draw(canvas=self.canvas, battery_percent~)
 }
 
@@ -200,7 +200,7 @@ pub fn App::frame_view(self : App) -> @graphics.FrameView {
 
 ///|
 /// Remembered desired volume, `0..=100` (independent of the mute flag).
-pub fn App::volume(self : App) -> Int {
+pub fn App::volume(self : App) -> Int32 {
   self.controls.volume()
 }
 
@@ -213,7 +213,7 @@ pub fn App::muted(self : App) -> Bool {
 ///|
 /// Monotonically increasing simulation frame counter (one per logical 30 Hz
 /// step).
-pub fn App::frame(self : App) -> Int {
+pub fn App::frame(self : App) -> Int32 {
   self.state.frame()
 }
 
@@ -222,7 +222,7 @@ pub fn App::frame(self : App) -> Int {
 /// internal sixteenth-pixel accumulator: 9/16 logical px per 30 Hz update,
 /// i.e. 16.875 px/s — three quarters of the original pace, matching the 4/4
 /// walk cycle so one footstep still covers the same ground).
-pub fn App::scroll(self : App) -> Int {
+pub fn App::scroll(self : App) -> Int32 {
   self.state.scroll()
 }
 
@@ -231,6 +231,6 @@ pub fn App::scroll(self : App) -> Int {
 /// across the eight eighth notes of one 4/4 bar (`pose = floor(eighths *
 /// 3 / 4) % 6`), so one pose lasts 4/3 eighths and pose 0 lands on the
 /// downbeat.
-pub fn App::walker_frame(self : App) -> Int {
+pub fn App::walker_frame(self : App) -> Int32 {
   self.state.walker_frame()
 }

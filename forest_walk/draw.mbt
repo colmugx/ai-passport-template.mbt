@@ -1,15 +1,15 @@
 ///|
 /// Screen x where the fairy walks; the world moves around her.
-const FAIRY_X : Int = 26
+const FAIRY_X : Int32 = 26
 
 ///|
 /// Ground line under the fairy's feet, chosen on the forest_world road
 /// surface in the original 120x160 design space; 126 puts her feet on the
 /// road's lower half before the scene is presented at 2x.
-const FAIRY_BASELINE_Y : Int = 126
+const FAIRY_BASELINE_Y : Int32 = 126
 
 ///|
-fn battery_label(battery_percent : Int?) -> String {
+fn battery_label(battery_percent : Int32?) -> String {
   match battery_percent {
     Some(percent) => {
       if percent < 0 || percent > 100 {
@@ -22,7 +22,7 @@ fn battery_label(battery_percent : Int?) -> String {
 }
 
 ///|
-fn design_glyph(ch : Char) -> Int {
+fn design_glyph(ch : Char) -> Int32 {
   match ch {
     '0' => 0x69996
     '1' => 0x4C44E
@@ -41,7 +41,7 @@ fn design_glyph(ch : Char) -> Int {
 }
 
 ///|
-fn design_text_width(text : String) -> Int {
+fn design_text_width(text : String) -> Int32 {
   let mut count = 0
   for _ in text {
     count += 1
@@ -57,8 +57,8 @@ fn design_text_width(text : String) -> Int {
 fn draw_design_text(
   canvas : @graphics.Canvas,
   text : String,
-  x~ : Int,
-  y~ : Int,
+  x~ : Int32,
+  y~ : Int32,
   color~ : @core.Color,
 ) -> Unit {
   let mut cx = x
@@ -99,7 +99,7 @@ fn draw_design_text(
 pub fn State::draw(
   self : State,
   canvas~ : @graphics.Canvas,
-  battery_percent~ : Int?,
+  battery_percent~ : Int32?,
 ) -> Unit {
   let scroll = self.scroll()
   draw_indexed_layer(

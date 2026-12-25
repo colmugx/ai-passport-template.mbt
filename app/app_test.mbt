@@ -80,7 +80,7 @@ test "timing golden: 16.875 px/s scroll and eighth-to-pose sequence" {
   assert_eq(app.scroll(), 33)
   // Eighth index e realized as a live playback position; the production
   // App chain (position -> loop wrap -> eighth -> State::update pose).
-  let poses : Array[Int] = [0, 0, 1, 2, 3, 3, 4, 5, 0]
+  let poses : Array[Int32] = [0, 0, 1, 2, 3, 3, 4, 5, 0]
   let beat = @app.App::new()
   beat.advance(0L)
   let mut t = 0L
@@ -133,7 +133,7 @@ test "playback position wraps at the canonical PCM duration" {
 ///|
 /// Eighth index the app should derive for a live loop-relative position
 /// under test (no presentation lead).
-fn eighths_at(position_us : Int64) -> Int {
+fn eighths_at(position_us : Int64) -> Int32 {
   @app.musical_eighths(position_us, @forest_walk.MUSIC_DOTTED_QUARTER_BPM)
 }
 
@@ -141,7 +141,7 @@ fn eighths_at(position_us : Int64) -> Int {
 /// Fairy pose the app should render for a live loop-relative position under
 /// test: six poses spread across the eight-eighth 4/4 bar, so one pose
 /// lasts 4/3 eighths.
-fn pose_at(position_us : Int64) -> Int {
+fn pose_at(position_us : Int64) -> Int32 {
   eighths_at(position_us) * 3 / 4 % 6
 }
 

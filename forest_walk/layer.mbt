@@ -7,7 +7,7 @@
 ///
 /// Example for width 4: x -2 -1 0 1 2 3 4 5 6 7 8 9 maps to
 /// 1 0 0 1 2 3 3 2 1 0 0 1.
-pub fn ping_pong_x(world_x : Int, width : Int) -> Int {
+pub fn ping_pong_x(world_x : Int32, width : Int32) -> Int32 {
   let period = width * 2
   // Positive modulo keeps negative world coordinates on the same ring.
   let phase = (world_x % period + period) % period
@@ -20,13 +20,13 @@ pub fn ping_pong_x(world_x : Int, width : Int) -> Int {
 
 ///|
 /// Far depth scroll: the mist forest advances at 1/8 of the world speed.
-pub fn far_scroll_offset(scroll : Int) -> Int {
+pub fn far_scroll_offset(scroll : Int32) -> Int32 {
   scroll / 8
 }
 
 ///|
 /// Foreground depth scroll: close foliage advances at 3/2 of the world speed.
-pub fn foreground_scroll_offset(scroll : Int) -> Int {
+pub fn foreground_scroll_offset(scroll : Int32) -> Int32 {
   scroll * 3 / 2
 }
 
@@ -35,9 +35,9 @@ pub fn foreground_scroll_offset(scroll : Int) -> Int {
 /// 240x320 SDK Canvas is a 2x presentation surface only.
 fn draw_scaled_pixel(
   canvas : @graphics.Canvas,
-  x : Int,
-  y : Int,
-  scale : Int,
+  x : Int32,
+  y : Int32,
+  scale : Int32,
   color : @core.Color,
 ) -> Unit {
   let px = x * scale
@@ -52,8 +52,8 @@ fn draw_scaled_pixel(
 ///|
 fn draw_design_pixel(
   canvas : @graphics.Canvas,
-  x : Int,
-  y : Int,
+  x : Int32,
+  y : Int32,
   color : @core.Color,
 ) -> Unit {
   let px = x * 2
@@ -71,7 +71,7 @@ fn draw_design_pixel(
 fn draw_indexed_layer(
   canvas~ : @graphics.Canvas,
   layer~ : IndexedLayer,
-  scroll_x~ : Int,
+  scroll_x~ : Int32,
 ) -> Unit {
   let scale = layer.scale
   let columns = (canvas.width() / scale).min(layer.width)

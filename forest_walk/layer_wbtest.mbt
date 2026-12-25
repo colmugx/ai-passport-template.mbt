@@ -3,7 +3,7 @@
 // down exact scroll offsets.
 
 ///|
-fn count_transparent_samples(layer : IndexedLayer) -> Int {
+fn count_transparent_samples(layer : IndexedLayer) -> Int32 {
   guard layer.transparent_index is Some(t) else { return 0 }
   let mut count = 0
   for index in layer.indices {
@@ -118,7 +118,7 @@ test "renderer samples the mirrored tile past the layer width" {
 ///|
 /// Builds a scene record at an exact scroll, so scroll-dependent rendering
 /// is testable without driving the ambient frame loop.
-fn state_at_scroll(scroll~ : Int, walker_frame~ : Int) -> State {
+fn state_at_scroll(scroll~ : Int32, walker_frame~ : Int32) -> State {
   {
     frame: 1,
     scroll_sixteenth: scroll * SUBPIXEL_UNITS_PER_PIXEL,
@@ -199,7 +199,7 @@ test "fairy stays fixed in screen space while the world scrolls" {
   }
   // Draws the scene stack without the foreground layer, so no occluder can
   // hide part of the fairy and the bounds stay exact.
-  fn fairy_only_bounds(scroll : Int) -> (Int, Int, Int, Int) raise {
+  fn fairy_only_bounds(scroll : Int32) -> (Int32, Int32, Int32, Int32) raise {
     let canvas = @graphics.Canvas::logical()
     draw_indexed_layer(
       canvas~,

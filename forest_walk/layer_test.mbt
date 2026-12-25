@@ -15,7 +15,7 @@ test "ping-pong sampler maps the documented boundaries" {
 test "ping-pong sampler mirrors a small tile without storing a copy" {
   // One tile of 0 1 2 3 followed by its mirror, repeating in both
   // directions: ... 3 2 1 0 | 0 1 2 3 | 3 2 1 0 | 0 1 2 3 ...
-  let samples : Array[Int] = []
+  let samples : Array[Int32] = []
   for x in -2..<10 {
     samples.push(@forest_walk.ping_pong_x(x, 4))
   }

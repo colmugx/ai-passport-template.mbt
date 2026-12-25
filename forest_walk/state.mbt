@@ -5,15 +5,15 @@
 /// new `State` instead of rewriting them, so a frame can be redrawn safely.
 /// Music is a file asset owned by the runtimes; the scene keeps no song
 /// object. Fields are private; read them through the accessors.
-pub struct State {
-  priv frame : Int // monotonically increasing frame counter
-  priv scroll_sixteenth : Int // horizontal scroll in sixteenth-pixels (see update.mbt)
-  priv walker_frame : Int // fairy pose 0..=5, held 4/3 eighth notes per pose
-  priv walker_sheet : IndexedSpriteSheet // built once in State::new
+struct State {
+  frame : Int32 // monotonically increasing frame counter
+  scroll_sixteenth : Int32 // horizontal scroll in sixteenth-pixels (see update.mbt)
+  walker_frame : Int32 // fairy pose 0..=5, held 4/3 eighth notes per pose
+  walker_sheet : IndexedSpriteSheet // built once in State::new
   // The three authored parallax layers, built once in State::new.
-  priv far_layer : IndexedLayer
-  priv world_layer : IndexedLayer
-  priv foreground_layer : IndexedLayer
+  far_layer : IndexedLayer
+  world_layer : IndexedLayer
+  foreground_layer : IndexedLayer
 }
 
 ///|
@@ -24,7 +24,7 @@ pub struct State {
 /// feed in. Runtimes that play audio derive the audible beat from their
 /// playback head against this tempo; the SDK song/player types are not part
 /// of this application.
-pub const MUSIC_DOTTED_QUARTER_BPM : Int = 76
+pub const MUSIC_DOTTED_QUARTER_BPM : Int32 = 76
 
 ///|
 /// Creates the ambient scene. Runtimes own music playback and audio
@@ -44,13 +44,13 @@ pub fn State::new() -> State {
 ///|
 /// Horizontal world scroll offset in whole logical pixels, floored from the
 /// internal sixteenth-pixel accumulator.
-pub fn State::scroll(self : State) -> Int {
+pub fn State::scroll(self : State) -> Int32 {
   self.scroll_sixteenth / SUBPIXEL_UNITS_PER_PIXEL
 }
 
 ///|
 /// Fairy animation frame, always 0..=5.
-pub fn State::walker_frame(self : State) -> Int {
+pub fn State::walker_frame(self : State) -> Int32 {
   self.walker_frame
 }
 
@@ -62,6 +62,6 @@ pub fn State::walker_sheet(self : State) -> @graphics.SpriteSheet {
 
 ///|
 /// Monotonically increasing frame counter.
-pub fn State::frame(self : State) -> Int {
+pub fn State::frame(self : State) -> Int32 {
   self.frame
 }
