@@ -1,5 +1,12 @@
 entry = "app"
 
+[features]
+buttons = true
+audio = true
+microphone = false
+battery = true
+power = false
+
 [[sounds]]
 name = "forest_walk"
 source = "assets/forest_walk.pcm"
