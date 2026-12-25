@@ -17,7 +17,7 @@ test "battery HUD formats runtime percentage and unknown reading" {
 fn draw_indexed_layer_reference(
   canvas~ : @graphics.Canvas,
   layer~ : IndexedLayer,
-  scroll_x~ : Int,
+  scroll_x~ : Int32,
 ) -> Unit {
   let scale = layer.scale
   let columns = (canvas.width() / scale).min(layer.width)
@@ -54,7 +54,7 @@ fn draw_indexed_layer_reference(
 fn draw_state_reference(
   state : State,
   canvas~ : @graphics.Canvas,
-  battery_percent~ : Int?,
+  battery_percent~ : Int32?,
 ) -> Unit {
   let scroll = state.scroll()
   draw_indexed_layer_reference(
@@ -103,8 +103,8 @@ fn framebuffers_equal(a : @graphics.FrameView, b : @graphics.FrameView) -> Bool 
     return false
   }
   let width = a.width()
-  let row_a : FixedArray[Int] = FixedArray::make(width, -1)
-  let row_b : FixedArray[Int] = FixedArray::make(width, -1)
+  let row_a : FixedArray[Int32] = FixedArray::make(width, -1)
+  let row_b : FixedArray[Int32] = FixedArray::make(width, -1)
   for y in 0..<a.height() {
     let _ = a.copy_rgb565_row(y~, out=row_a)
     let _ = b.copy_rgb565_row(y~, out=row_b)
@@ -122,9 +122,9 @@ fn framebuffers_equal(a : @graphics.FrameView, b : @graphics.FrameView) -> Bool 
 /// framebuffers are identical.
 fn assert_layer_equivalence(
   layer~ : IndexedLayer,
-  scroll_x~ : Int,
-  width~ : Int,
-  height~ : Int,
+  scroll_x~ : Int32,
+  width~ : Int32,
+  height~ : Int32,
 ) -> Unit raise {
   let optimized = @graphics.Canvas::new(width~, height~)
   let reference = @graphics.Canvas::new(width~, height~)
@@ -181,7 +181,7 @@ test "layer renderer is framebuffer-exact vs the reference across the scroll mat
 /// (reached through production eighth indices) and every battery HUD
 /// variant.
 test "State::draw is framebuffer-exact vs the reference for poses and battery" {
-  let batteries : Array[Int?] = [None, Some(0), Some(95), Some(100)]
+  let batteries : Array[Int32?] = [None, Some(0), Some(95), Some(100)]
   // Production eighth indices realizing poses 0..5 (floor(e*3/4) % 6).
   let pose_eighths = [0, 2, 3, 4, 6, 7]
   for e in pose_eighths {

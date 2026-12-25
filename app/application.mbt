@@ -33,7 +33,7 @@ pub impl @application.Application for App with fn button(
 ///|
 pub impl @application.Application for App with fn render(
   self : App,
-  battery_percent : Int?,
+  battery_percent : Int32?,
 ) -> @graphics.FrameView {
   self.draw(battery_percent~)
   self.frame_view()

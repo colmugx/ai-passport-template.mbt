@@ -110,8 +110,8 @@ test "draw presents a changing logical frame" {
 
 ///|
 /// Cheap change detector over a frame view: sums RGB565 rows.
-fn frame_digest(view : @graphics.FrameView) -> Int {
-  let row : FixedArray[Int] = FixedArray::make(view.width(), 0)
+fn frame_digest(view : @graphics.FrameView) -> Int32 {
+  let row : FixedArray[Int32] = FixedArray::make(view.width(), 0)
   let mut digest = 0
   for y in 0..<view.height() {
     let n = view.copy_rgb565_row(y~, out=row)
@@ -125,7 +125,7 @@ fn frame_digest(view : @graphics.FrameView) -> Int {
 ///|
 /// Monotonic test clock helpers: unique increasing timestamps so the
 /// accumulator never rewinds between input edges.
-fn now_us(tick : Int) -> Int64 {
+fn now_us(tick : Int32) -> Int64 {
   tick.to_int64() * 1_000_000L
 }
 
