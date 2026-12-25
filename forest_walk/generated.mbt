@@ -17,9 +17,9 @@
 /// the renderer presents it at 2x scale onto the 240x320 Canvas. Layers are
 /// built once at scene construction.
 pub(all) struct IndexedSpriteSheet {
-  frame_width : Int
-  frame_height : Int
-  frame_count : Int
+  frame_width : Int32
+  frame_height : Int32
+  frame_count : Int32
   palette : FixedArray[@core.Color?]
   indices : FixedArray[Byte]
 }
@@ -41,17 +41,17 @@ pub fn IndexedSpriteSheet::to_sprite_sheet(
 
 ///|
 pub(all) struct IndexedLayer {
-  width : Int
-  height : Int
+  width : Int32
+  height : Int32
   /// Integer presentation scale from stored samples to logical Canvas pixels.
-  scale : Int
+  scale : Int32
   /// Opaque palette colors, the lookup target of `indices`. The slot at
   /// `transparent_index`, when present, is never sampled by the renderer.
   palette : FixedArray[@core.Color]
   /// Row-major one-byte palette indices, exactly `width * height` entries.
   indices : FixedArray[Byte]
   /// Palette index reserved for transparency; `None` for fully opaque layers.
-  transparent_index : Int?
+  transparent_index : Int32?
 }
 
 ///|
@@ -59,12 +59,12 @@ pub(all) struct IndexedLayer {
 /// index stream. The data is validated here so a malformed generated file
 /// aborts loudly at startup instead of corrupting the scene.
 fn indexed_layer(
-  width~ : Int,
-  height~ : Int,
-  scale~ : Int,
+  width~ : Int32,
+  height~ : Int32,
+  scale~ : Int32,
   palette~ : Array[@core.Color],
   encoded~ : Array[String],
-  transparent_index~ : Int?,
+  transparent_index~ : Int32?,
 ) -> IndexedLayer {
   if width <= 0 || height <= 0 || scale <= 0 {
     abort("generated layer dimensions and scale must be positive")
@@ -2080,11 +2080,11 @@ pub fn build_forest_foreground_layer() -> IndexedLayer {
 ///|
 /// Canonical normalized PCM sample rate in hertz (PCM16 LE, mono,
 /// headerless).
-pub const AUDIO_SAMPLE_RATE : Int = 16000
+pub const AUDIO_SAMPLE_RATE : Int32 = 16000
 
 ///|
 /// Total PCM sample count of the canonical artifact (byte length / 2).
-pub const AUDIO_TOTAL_SAMPLES : Int = 1222400
+pub const AUDIO_TOTAL_SAMPLES : Int32 = 1222400
 
 ///|
 /// Duration of one loop of the canonical artifact in microseconds

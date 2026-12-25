@@ -1,17 +1,17 @@
 ///|
 /// Master output volume at startup, in percent.
-pub const VOLUME_STARTUP : Int = 80
+pub const VOLUME_STARTUP : Int32 = 80
 
 ///|
 /// Volume change per UP/DOWN press, in percent.
-pub const VOLUME_STEP : Int = 10
+pub const VOLUME_STEP : Int32 = 10
 
 ///|
 /// Volume bounds in percent.
-pub const VOLUME_MIN : Int = 0
+pub const VOLUME_MIN : Int32 = 0
 
 ///|
-pub const VOLUME_MAX : Int = 100
+pub const VOLUME_MAX : Int32 = 100
 
 ///|
 /// Application-level volume and mute semantics, identical on every host.
@@ -20,9 +20,9 @@ pub const VOLUME_MAX : Int = 100
 /// silences the output but retains the remembered volume, UP/DOWN while
 /// muted adjust the remembered value WITHOUT unmuting, and unmuting restores
 /// it. Every action reacts once per press transition (no auto-repeat).
-pub struct Controls {
-  priv mut volume : Int // remembered desired volume, 0..=100
-  priv mut muted : Bool
+struct Controls {
+  mut volume : Int32 // remembered desired volume, 0..=100
+  mut muted : Bool
 }
 
 ///|
@@ -33,7 +33,7 @@ pub fn Controls::new() -> Controls {
 
 ///|
 /// Remembered desired volume, `0..=100`.
-pub fn Controls::volume(self : Controls) -> Int {
+pub fn Controls::volume(self : Controls) -> Int32 {
   self.volume
 }
 

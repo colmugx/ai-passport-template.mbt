@@ -276,7 +276,7 @@ through `Application::button_event`.
 
 Use `button_event` when the product needs click, double-click, or long-press behavior.
 
-Use `button` / `InputState` when the product specifically needs lower-level press/release or held state.
+Use `button` / `InputState` when the product specifically needs lower-level press/release state such as held movement.
 
 Do not reimplement click, double-click, or long-press recognition with application timers when the Host already supplies those semantics.
 
@@ -472,7 +472,7 @@ Read the exact SDK version from `moon.mod` and use it for the CLI.
 Current template version:
 
 ```text
-0.2.6
+0.3.1
 ```
 
 Project checks:
@@ -489,16 +489,16 @@ git diff --exit-code
 Web:
 
 ```sh
-moonx colmugx/ai-passport/cmd/passport@0.2.6 doctor --host web
-moonx colmugx/ai-passport/cmd/passport@0.2.6 build --host web
-moonx colmugx/ai-passport/cmd/passport@0.2.6 dev --host web
+moonx colmugx/ai-passport/cmd/passport@0.3.1 doctor --host web
+moonx colmugx/ai-passport/cmd/passport@0.3.1 build --host web
+moonx colmugx/ai-passport/cmd/passport@0.3.1 dev --host web
 ```
 
 FoloToy:
 
 ```sh
-moonx colmugx/ai-passport/cmd/passport@0.2.6 doctor --host folotoy-ai-passport
-moonx colmugx/ai-passport/cmd/passport@0.2.6 build --host folotoy-ai-passport
+moonx colmugx/ai-passport/cmd/passport@0.3.1 doctor --host folotoy-ai-passport
+moonx colmugx/ai-passport/cmd/passport@0.3.1 build --host folotoy-ai-passport
 ```
 
 The build command does not constitute a successful flash or physical-device test.
