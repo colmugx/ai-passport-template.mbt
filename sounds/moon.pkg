@@ -1,11 +1,10 @@
 import {
   "colmugx/ai-passport/audio",
-  "moonbitlang/core/debug",
 }
 
 rule(
   name: "passport-sounds",
-  command: "moonx colmugx/ai-passport/cmd/passport@0.2.6 generate-sounds $input $output",
+  command: "moonx colmugx/ai-passport/cmd/passport@0.3.1 generate-sounds $input $output",
 )
 
 dev_build(
